@@ -1,0 +1,543 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lê Lam — Data visualization portfolio</title>
+<meta name="claude:search" content="A bilingual (English/Vietnamese) data visualization and analytics portfolio with seven case studies from financial services: an account-opening funnel, customer personas by channel, payback and lifetime value, a weekly KPI scorecard, a channel P&amp;L dashboard, a reward-tier design and a profit-driven KPI plan. Bright cobalt-blue presentation style; channels are labelled Channel A, B and C with slide-like case cards, animated counters and interactive charts. All figures are synthetic.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0b1330);--lav:light-dark(#F3F4FD,#111a3d);--card:light-dark(#ffffff,#16204a);--line:light-dark(#DDE1F5,#2a356a);
+--ink:light-dark(#18213F,#eef0ff);--mute:light-dark(#5F6784,#a9b0d6);--navy:light-dark(#0E1E4A,#dfe4ff);
+--blue:light-dark(#2F3BEB,#7d87ff);--blue2:light-dark(#7C86F7,#5560e0);--blue3:light-dark(#C9CDF8,#36408a);
+--coral:light-dark(#EE4656,#ff7a86);--green:light-dark(#13945A,#4fd394);--amber:light-dark(#F29A2E,#ffb85c);--track:light-dark(#E8EAF7,#25305f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 'Be Vietnam Pro',system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3,h4{font-weight:800;color:var(--navy);line-height:1.12;margin:0;letter-spacing:-.01em}
+p{margin:0 0 .8em}a{color:var(--blue)}
+.wrap{max-width:1200px;margin:0 auto;padding:0 20px}
+html[lang=en] .vi,html[lang=vi] .en{display:none!important}
+.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:right}th:first-child,td:first-child{text-align:left}th{color:var(--mute);font-weight:600;font-size:13px}
+svg text{font-family:'Be Vietnam Pro',sans-serif}
+button{font:inherit;cursor:pointer}:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
+.grow{width:0;transition:width 1s cubic-bezier(.2,.7,.2,1)}.in .grow{width:var(--w)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.grow{width:var(--w)}}
+</style>
+</head>
+<body>
+
+<style>
+.top{position:sticky;top:0;z-index:20;background:light-dark(rgba(255,255,255,.92),rgba(11,19,48,.92));backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;gap:16px;min-height:58px;flex-wrap:wrap}
+.brand{font-weight:800;color:var(--navy);font-size:18px;display:flex;align-items:center;gap:8px}
+.brand i{width:12px;height:12px;border-radius:50%;background:var(--coral);display:inline-block}
+.top nav{display:flex;gap:18px;flex-wrap:wrap;font-size:14px;font-weight:600;margin-inline-start:auto}
+.top nav a{text-decoration:none;color:var(--mute)}.top nav a:hover{color:var(--blue)}
+.lang{display:flex;background:var(--lav);border-radius:999px;padding:3px}
+.lang button{border:0;background:none;color:var(--mute);padding:6px 14px;min-height:36px;font-weight:700;font-size:13px;border-radius:999px}
+.lang button[aria-pressed=true]{background:var(--blue);color:#fff}
+</style>
+<header class="top"><div class="wrap">
+<span class="brand"><i></i>Lê Lam</span>
+<nav aria-label="Sections">
+<a href="#featured"><span class="en">Case studies</span><span class="vi">Dự án</span></a>
+<a href="#more"><span class="en">More work</span><span class="vi">Dự án khác</span></a>
+<a href="#about"><span class="en">About</span><span class="vi">Giới thiệu</span></a>
+</nav>
+<div class="lang" role="group" aria-label="Language"><button id="b-en" aria-pressed="true">EN</button><button id="b-vi" aria-pressed="false">VI</button></div>
+</div></header>
+
+<style>
+.hero{background:light-dark(#2F3BEB,#1a238f);color:#fff;position:relative;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:40px;align-items:center;min-height:min(640px,88vh);padding-block:56px;position:relative;z-index:1}
+.hero h1{color:#fff;font-size:clamp(36px,5.2vw,58px);line-height:1.04}
+.hero .lead{font-size:18px;color:#DCE0FF;margin:18px 0 26px;max-width:32em}
+.eyebrow{display:inline-block;background:rgba(255,255,255,.14);color:#fff;font-size:13px;font-weight:600;padding:6px 14px;border-radius:999px;margin-bottom:18px}
+.stats{display:grid;grid-template-columns:repeat(2,minmax(0,auto));gap:20px 36px;justify-content:start;margin-bottom:24px}
+.stats div{font-size:13px;color:#C9CEFF;line-height:1.4}.stats strong{display:block;font-size:44px;font-weight:800;color:#fff;line-height:1;margin-bottom:6px}
+.stats .nw{white-space:nowrap}
+.cta{display:flex;gap:12px;flex-wrap:wrap}
+.cta a{display:inline-flex;align-items:center;min-height:44px;padding:0 20px;border-radius:999px;font-weight:700;font-size:15px;text-decoration:none}
+.cta .p{background:#fff;color:#2F3BEB}.cta .s{border:1.5px solid rgba(255,255,255,.55);color:#fff}
+.hnote{font-size:13px;color:#C9CEFF;margin-top:22px;max-width:36em}
+.hv{position:relative}
+.hcard{background:#fff;color:#18213F;border-radius:16px;padding:22px 24px;box-shadow:0 30px 60px -20px rgba(8,14,70,.55);position:relative;z-index:2}
+.hcard h3{font-size:15px;color:#0E1E4A;margin-bottom:4px}.hcard small{color:#5F6784;font-size:13px}
+.big{display:flex;align-items:baseline;gap:12px;margin:10px 0 6px;flex-wrap:wrap}
+.big b{font-size:52px;font-weight:800;color:#2F3BEB;line-height:1}.big span{font-weight:700;color:#13945A;font-size:15px}
+.deco{position:absolute;inset:0;pointer-events:none}
+@media(max-width:900px){.hero .wrap{grid-template-columns:minmax(0,1fr);min-height:0}}
+@media(max-width:520px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.stats .nw{white-space:normal}}
+</style>
+<section class="hero" id="top">
+<svg class="deco" id="deco" aria-hidden="true" width="100%" height="100%"></svg>
+<div class="wrap">
+<div>
+<span class="eyebrow"><span class="en">Data visualization · Analytics · Financial services</span><span class="vi">Trực quan hóa · Phân tích · Tài chính</span></span>
+<h1><span class="en">Turning acquisition data into decisions</span><span class="vi">Biến dữ liệu thành quyết định</span></h1>
+<p class="lead"><span class="en">I take raw SQL extracts, messy spreadsheets and turn them into scorecards, funnels and decks that leadership reads in a minute.</span><span class="vi">Tôi đưa những dữ liệu SQL thô, các file Excel rời rạc thành scorecard, phễu và slide mà ban lãnh đạo có thể đọc hiểu trong một phút.</span></p>
+<div class="stats">
+<div><strong data-count="4" data-suf="+">4+</strong><span class="en"><span class="nw">years in banking,</span><br><span class="nw">securities &amp; e&#8209;commerce</span></span><span class="vi"><span class="nw">năm kinh nghiệm ngành ngân hàng,</span><br><span class="nw">chứng khoán, e&#8209;commerce</span></span></div>
+<div><strong data-count="8" data-dec="1">8.0</strong><span class="en"><span class="nw">IELTS</span><br><span class="nw">works in EN &amp; VN</span></span><span class="vi"><span class="nw">IELTS</span><br><span class="nw">làm việc EN &amp; VN</span></span></div>
+</div>
+<div class="cta"><a class="p" href="#featured"><span class="en">See the work</span><span class="vi">Xem dự án</span></a><a class="s" href="mailto:lamthanhle.22@gmail.com">lamthanhle.22@gmail.com</a><a class="s" href="https://www.linkedin.com/in/lamle0202">LinkedIn</a></div>
+<p class="hnote"><span class="en">Every figure on this page is illustrative: rounded, rescaled and reshuffled, so no result matches the real one. Employer, partner and competitor names are removed; structure, methods and design match the original work.</span><span class="vi">Mọi con số trên trang này chỉ để minh họa: đã làm tròn, đổi quy mô và đảo thứ tự, nên không kết quả nào trùng với thực tế. Tên công ty, đối tác, đối thủ đã được ẩn; cấu trúc, phương pháp và thiết kế giữ đúng bản gốc.</span></p>
+</div>
+<div class="hv">
+<div class="hcard">
+<h3><span class="en">Projected sign-up completion, modelled after optimization</span><span class="vi">Tỷ lệ hoàn thành đăng ký sau khi tối ưu phễu (mô phỏng)</span></h3>
+<div class="big"><b data-count="55" data-suf="%">55%</b><span>▲ <span data-count="20">20</span> <span class="en">pts vs 35%</span><span class="vi">điểm so với 35%</span></span></div>
+<div id="herobars"></div>
+</div>
+</div>
+</div>
+</section>
+
+<style>
+.feat{background:var(--lav);padding:64px 0}
+.sh{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap;margin-bottom:26px}
+.sh h2{font-size:clamp(28px,3.4vw,40px)}.sh p{color:var(--mute);max-width:36em;margin:0}
+.slide{background:var(--card);border-radius:18px;box-shadow:0 1px 0 var(--line),0 20px 40px -28px rgba(14,30,74,.35);overflow:hidden;margin-bottom:28px}
+.sbar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:18px 26px;border-bottom:1px solid var(--line)}
+.sbar .chip{background:var(--blue);color:#fff;font-size:12px;font-weight:700;padding:4px 12px;border-radius:999px}
+.sbar h3{font-size:clamp(20px,2.4vw,27px);flex:1 1 320px}
+.sbar .tag{font-size:13px;color:var(--mute);font-weight:600}
+.banner{background:var(--blue);color:#fff;margin:18px 26px 0;border-radius:10px;padding:13px 18px;font-weight:600;font-size:15.5px}
+.banner b{color:#FFD27A}
+.sbody{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.6fr);gap:24px;padding:20px 26px 26px}
+.story dt{font-weight:800;color:var(--blue);font-size:13px;margin-top:14px}.story dt:first-child{margin-top:0}.story dd{margin:3px 0 0;font-size:15px}
+.tools{display:flex;flex-wrap:wrap;gap:6px;margin-top:16px}.tools span{font-size:12.5px;font-weight:600;background:var(--lav);color:var(--blue);padding:4px 11px;border-radius:999px}
+.box{background:var(--lav);border-radius:12px;padding:16px 18px}
+.box h4{font-size:14px;margin-bottom:8px}
+.kcards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-bottom:14px}
+.kcards.k4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.kc{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.kc small{display:block;font-size:12.5px;color:var(--mute);line-height:1.35}.kc b{display:block;font-size:28px;font-weight:800;color:var(--blue);line-height:1.15;margin:4px 0}
+.kc.bad b{color:var(--coral)}.kc.good b{color:var(--green)}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:14px}
+.legend{display:flex;gap:6px;flex-wrap:wrap;margin:2px 0 8px}
+.legend button{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:4px 12px;min-height:32px;font-size:12.5px;font-weight:600}
+.legend button i{width:10px;height:10px;border-radius:50%}
+.legend button[aria-pressed=false]{opacity:.4}
+.legend span{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;color:var(--mute);margin-inline-end:8px}.legend span i{width:10px;height:10px;border-radius:2px}
+.cap{font-size:12.5px;color:var(--mute);margin:8px 0 0}
+.row{display:grid;grid-template-columns:minmax(0,10em) minmax(0,1fr) auto;gap:10px;align-items:center;font-size:13px;margin:5px 0}
+.trk{background:var(--track);height:14px;border-radius:7px;overflow:hidden;position:relative}
+.trk>i{display:block;height:100%;border-radius:7px}
+.tick{position:absolute;top:-3px;bottom:-3px;width:2px;background:var(--navy)}
+.fix{display:grid;grid-template-columns:28px minmax(0,1fr) minmax(0,7em) 4.6em;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line);font-size:13.5px}
+.fix:last-child{border-bottom:0}
+.fix .n{width:26px;height:26px;border-radius:50%;background:var(--blue);color:#fff;font-weight:800;font-size:12px;display:grid;place-items:center}
+.eff{font-size:11.5px;font-weight:700;padding:2px 8px;border-radius:999px;justify-self:start}
+.eff.lo{background:light-dark(#DDF5E9,#16402c);color:var(--green)}.eff.md{background:light-dark(#FDF0DC,#4a3417);color:var(--amber)}.eff.hi{background:light-dark(#FDE5E8,#4a1d27);color:var(--coral)}
+.tabs{display:flex;gap:4px;background:var(--lav);border-radius:999px;padding:3px;margin-bottom:14px;width:max-content;max-width:100%;flex-wrap:wrap}
+.tabs button{border:0;background:none;color:var(--mute);border-radius:999px;padding:7px 16px;min-height:38px;font-size:13.5px;font-weight:700}
+.tabs button[aria-pressed=true]{background:var(--blue);color:#fff}
+.persona{background:var(--card);border:1.5px solid var(--blue);border-radius:12px;overflow:hidden;margin-bottom:14px}
+.persona h4{background:var(--blue);color:#fff;margin:0;padding:10px 14px;font-size:14px}
+.prow{display:grid;grid-template-columns:7em minmax(0,1fr);gap:10px;align-items:center;padding:8px 14px;border-bottom:1px solid var(--line);font-size:13.5px}
+.prow:last-child{border-bottom:0}.prow>span:first-child{color:var(--mute)}
+.pill{justify-self:start;border:1.5px solid var(--blue3);border-radius:999px;padding:3px 12px;font-weight:700;color:var(--navy)}
+.acts{margin:10px 0 0;padding:0;list-style:none;font-size:14px}.acts li{padding:5px 0 5px 20px;position:relative}.acts li::before{content:"→";position:absolute;left:0;color:var(--blue);font-weight:800}
+.ins{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:14px}
+.ins div{background:var(--card);border:1px solid var(--line);border-inline-start:4px solid var(--blue);border-radius:10px;padding:12px 14px;font-size:13.5px}
+.ins b{display:block;font-size:22px;color:var(--navy);font-weight:800;line-height:1.2;margin-bottom:4px}
+.hint{font-size:12px;color:var(--mute)}
+#tip{position:fixed;z-index:50;pointer-events:none;background:#0E1E4A;color:#fff;font-size:12.5px;padding:8px 10px;border-radius:8px;opacity:0;transition:opacity .12s;max-width:240px;line-height:1.45}
+@media(max-width:900px){.sbody{grid-template-columns:minmax(0,1fr)}.two,.ins{grid-template-columns:minmax(0,1fr)}.kcards.k4{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.kcards{grid-template-columns:minmax(0,1fr)}.row{grid-template-columns:minmax(0,7.5em) minmax(0,1fr) auto}.sbar,.sbody{padding-inline:16px}.banner{margin-inline:16px}.fix{grid-template-columns:26px minmax(0,1fr) 4.4em}.fix .eff{display:none}}
+</style>
+<section class="feat" id="featured"><div class="wrap">
+<div class="sh"><h2><span class="en">Featured case studies</span><span class="vi">Dự án nổi bật</span></h2></div>
+
+<article class="slide" id="funnel">
+<div class="sbar"><span class="chip"><span class="en">Product &amp; UX analytics</span><span class="vi">Phân tích sản phẩm &amp; UX</span></span><h3><span class="en">Finding where 2 in 3 sign-ups were lost</span><span class="vi">Tìm điểm nghẽn khiến 2/3 khách rời luồng đăng ký</span></h3></div>
+<div class="banner"><span class="en">Optimizing the sign-up funnel to cut drop-off: <b>half</b> of the errors at the ID scan (step 6) came from blurry or glare photos. Five fixes, led by a live photo-quality check, are projected to lift completion from <b>35%</b> to <b>55%</b>.</span><span class="vi">Tối ưu phễu đăng ký để giảm rớt luồng: <b>50%</b> lỗi ở bước chụp giấy tờ (bước 6) do ảnh mờ hoặc lóa. Năm điểm có thể tối ưu, đứng đầu là kiểm tra chất lượng ảnh ngay khi chụp. Dự kiến nâng tỷ lệ hoàn thành từ <b>35%</b> lên <b>55%</b> sau khi tối ưu.</span></div>
+<div class="sbody">
+<dl class="story">
+<dt><span class="en">Question</span><span class="vi">Câu hỏi</span></dt><dd><span class="en">Only about 1 in 3 people who enter the account-opening flow finish. Where do they drop off, and what can be optimized?</span><span class="vi">Chỉ khoảng 1/3 người vào luồng mở tài khoản hoàn tất đăng ký tài khoản. Họ bị rớt ở đâu, và phần nào có thể tối ưu được?</span></dd>
+<dt><span class="en">How I did it</span><span class="vi">Cách tôi làm</span></dt><dd><span class="en">Mapped all 16 steps from event data, split each loss into “gave up” vs “hit an error”, profiled error causes and retries, then proposed a new 9-step flow and modelled the new completion rate.</span><span class="vi">Dựng phễu 16 bước từ dữ liệu sự kiện, tách điểm rơi thành “bỏ cuộc” và “gặp lỗi”, phân tích nguyên nhân lỗi và số lần thử lại, rồi thiết kế đề xuất luồng mới 9 bước và mô phỏng tỷ lệ hoàn thành.</span></dd>
+<dt><span class="en">Outcome</span><span class="vi">Kết quả</span></dt><dd><span class="en">A prioritised list of steps to optimize, ranked by impact and effort, so the team ships the biggest and fastest wins first.</span><span class="vi">Danh sách tối ưu các bước, đánh dấu ưu tiên theo tác động và độ khó, để team làm các bước có ảnh hưởng lớn và nhanh nhất.</span></dd>
+</dl>
+<div>
+<div class="kcards">
+<div class="kc"><small><span class="en">Started sign-up</span><span class="vi">Bắt đầu đăng ký</span></small><b data-count="50000">50,000</b><small><span class="en">users / month</span><span class="vi">người / tháng</span></small></div>
+<div class="kc bad"><small><span class="en">Lost in the flow</span><span class="vi">Rời luồng</span></small><b data-count="65" data-suf="%">65%</b><small><span class="en">per month</span><span class="vi">mỗi tháng</span></small></div>
+<div class="kc good"><small><span class="en">Extra completions</span><span class="vi">Hoàn thành tăng thêm</span></small><b data-count="10000" data-pre="+">+10,000</b><small><span class="en">per month, modelled</span><span class="vi">mỗi tháng, mô phỏng</span></small></div>
+</div>
+<div class="box"><h4><span class="en">Users remaining at each step</span><span class="vi">Số người còn lại ở mỗi bước</span></h4>
+<div class="legend"><span><i style="background:var(--blue)"></i><span class="en">Normal</span><span class="vi">Bình thường</span></span><span><i style="background:var(--amber)"></i><span class="en">Gave up</span><span class="vi">Bỏ cuộc</span></span><span><i style="background:var(--coral)"></i><span class="en">Technical error</span><span class="vi">Lỗi kỹ thuật</span></span></div>
+<div id="steps"></div></div>
+<div class="two">
+<div class="box"><h4><span class="en">Error causes at the ID scan</span><span class="vi">Lý do lỗi</span></h4><div id="cause"></div></div>
+<div class="box"><h4><span class="en">Attempts per user at the ID scan</span><span class="vi">Số lần thử ở bước chụp giấy tờ</span></h4><div id="retry"></div><p class="cap"><span class="en">50% of customers needed 2 or more tries.</span><span class="vi">50% khách hàng phải thử từ 2 lần.</span></p></div>
+</div>
+<div class="box" style="margin-top:14px"><h4><span class="en">Prioritised fix list: extra customers completing per month</span><span class="vi">Danh sách sửa ưu tiên: số khách hàng đi tiếp mỗi tháng</span></h4><div id="fixes"></div></div>
+<div class="tools"><span>SQL</span><span>Event funnel</span><span>Excel model</span><span>PowerPoint</span></div>
+</div>
+</div>
+</article>
+
+<article class="slide" id="persona">
+<div class="sbar"><span class="chip"><span class="en">Customer segmentation</span><span class="vi">Phân khúc khách hàng</span></span><h3><span class="en">Personas that make new accounts up to 3× more likely to trade</span><span class="vi">Chân dung KH giúp tỷ lệ giao dịch cao gấp tới 3 lần</span></h3></div>
+<div class="banner"><span class="en">Customers who match the target persona activate <b>2–3×</b> more often, yet only <b>30–60%</b> of new accounts match it.</span><span class="vi">KH trùng chân dung KH mục tiêu kích hoạt cao gấp <b>2–3 lần</b>, nhưng chỉ <b>30–60%</b> tài khoản mới trùng chân dung này.</span></div>
+<div class="sbody">
+<div>
+<dl class="story">
+<dt><span class="en">Question</span><span class="vi">Câu hỏi</span></dt><dd><span class="en">What target customer profile makes each acquisition channel most effective?</span><span class="vi">Chân dung đích của các kênh phát triển khách hàng là gì để mang lại hiệu quả cao nhất?</span></dd>
+<dt><span class="en">How I did it</span><span class="vi">Cách tôi làm</span></dt><dd><span class="en">Cut a year of new accounts by age, device and gender for three channels and compared each segment with the channel average. Kept only filters a media partner can target, picked the target per channel, then tracked a weekly “persona match” rate against a goal.</span><span class="vi">Chia tài khoản mở mới cả năm theo tuổi, thiết bị, giới tính cho ba kênh và so từng nhóm với bình quân kênh. Chỉ giữ tiêu chí đối tác lọc được, chốt chân dung cho từng kênh, rồi theo dõi tỷ lệ “trùng chân dung” hằng tuần so với mục tiêu.</span></dd>
+<dt><span class="en">Outcome</span><span class="vi">Kết quả</span></dt><dd><span class="en">One signed-off target profile per channel, briefed to partners, with a rule to pause sub-sources that miss it two weeks running.</span><span class="vi">Mỗi kênh một chân dung mục tiêu đã chốt, gửi đối tác, kèm quy tắc tạm dừng nguồn con lệch chân dung 2 tuần liên tiếp.</span></dd>
+</dl>
+</div>
+<div>
+<div class="tabs" role="group" aria-label="Channel" id="ptabs"></div>
+<div class="kcards k4" id="pk"></div>
+<div class="two" style="margin-top:0">
+<div class="persona"><h4><span class="en">Proposed target persona</span><span class="vi">Chân dung đề xuất</span></h4><div id="pp"></div></div>
+<div class="box"><h4><span class="en">Recommended actions</span><span class="vi">Hành động đề xuất</span></h4><ul class="acts" id="pa"></ul></div>
+</div>
+<div class="box" style="margin-top:14px"><h4><span class="en">Age: new accounts (bars) and activation rate (line)</span><span class="vi">Độ tuổi: tài khoản mở (cột) và tỷ lệ kích hoạt (đường)</span></h4>
+<div class="legend"><span><i style="background:var(--blue3)"></i><span class="en">New accounts</span><span class="vi">Tài khoản mở</span></span><span><i style="background:var(--blue)"></i><span class="en">Activation rate</span><span class="vi">Tỷ lệ kích hoạt</span></span><span><i style="background:light-dark(#FFE9C7,#4a3417)"></i><span class="en">Target age band</span><span class="vi">Độ tuổi chọn</span></span></div>
+<svg id="age" width="100%" height="260" role="img" aria-label="Accounts and activation rate by age band, with the chosen target band shaded"></svg></div>
+<div class="box" style="margin-top:14px"><h4><span class="en">Device: activation rate vs channel average</span><span class="vi">Thiết bị: tỷ lệ kích hoạt so với bình quân kênh</span></h4><div id="dev"></div><p class="cap"><span class="en">Blue = kept in the persona, grey = excluded. Black tick = channel average.</span><span class="vi">Xanh = giữ trong chân dung, xám = loại. Vạch đen = bình quân kênh.</span></p></div>
+<div class="tools"><span>SQL</span><span>Segmentation</span><span>Excel</span><span>PowerPoint</span></div>
+</div>
+</div>
+</article>
+
+<article class="slide" id="ltv">
+<div class="sbar"><span class="chip"><span class="en">Unit economics</span><span class="vi">Hiệu quả đơn vị</span></span><h3><span class="en">How long until a new customer pays back?</span><span class="vi">Bao lâu một khách hàng mới hòa vốn?</span></h3></div>
+<div class="banner"><span class="en"><b>Channel B</b> pays back in <b>3 months</b>. Channel A needs <b>a full year</b> and spends almost <b>3×</b> what its 24-month revenue supports, so its partner fee is the lever to renegotiate.</span><span class="vi"><b>Kênh B</b> hòa vốn sau <b>3 tháng</b>. Kênh A cần <b>tròn một năm</b> và đang chi gần <b>gấp 3 lần</b> mức doanh thu 24 tháng cho phép, nên phí đối tác của kênh này là đòn bẩy để đàm phán.</span></div>
+<div class="sbody">
+<dl class="story">
+<dt><span class="en">Question</span><span class="vi">Câu hỏi</span></dt><dd><span class="en">Budgets were set on cost per account alone. What does each channel earn over 24 months, and what is the most we should pay per customer?</span><span class="vi">Ngân sách đang dựa vào chi phí/tài khoản. Mỗi kênh mang lại bao nhiêu trong 24 tháng, và nên trả tối đa bao nhiêu cho một khách hàng?</span></dd>
+<dt><span class="en">How I did it</span><span class="vi">Cách tôi làm</span></dt><dd><span class="en">Built monthly revenue cohorts per channel, filled unobserved months with chain-ladder factors, extended curves to 24 months using an older cohort's shape, netted out acquisition cost, and set a cost ceiling under three scenarios.</span><span class="vi">Dựng cohort doanh thu theo tháng cho từng kênh, lấp tháng chưa quan sát bằng hệ số chain-ladder, kéo dài đường cong tới 24 tháng theo cohort cũ, trừ chi phí thu hút và đặt trần chi phí theo ba kịch bản.</span></dd>
+<dt><span class="en">Outcome</span><span class="vi">Kết quả</span></dt><dd><span class="en">A cost ceiling per channel and a fee scenario for partner talks.</span><span class="vi">Mức trần chi phí cho từng kênh, kịch bản phí để đàm phán với đối tác.</span></dd>
+</dl>
+<div>
+<div class="kcards" id="paycards"></div>
+<div class="box"><h4><span class="en">Cumulative net revenue minus acquisition cost, per customer (k VND)</span><span class="vi">Doanh thu ròng lũy kế trừ chi phí thu hút, mỗi khách (nghìn đ)</span></h4>
+<div class="legend" id="lg-ltv"></div><svg id="ltvc" width="100%" height="280" role="img" aria-label="Cumulative profit curves per channel over 24 months"></svg></div>
+<div class="two">
+<div class="box"><h4><span class="en">Current cost per customer vs the ceiling</span><span class="vi">Chi phí hiện tại/khách so với mức trần</span></h4><div id="cac"></div></div>
+<div class="box"><h4><span class="en">Where the revenue comes from</span><span class="vi">Doanh thu đến từ đâu</span></h4><div id="conc"></div><p class="cap"><span class="en">Dark = share of revenue from the top 10% of customers. Light = share of customers with zero revenue.</span><span class="vi">Đậm = tỷ trọng doanh thu từ 10% khách lớn nhất. Nhạt = tỷ lệ khách không phát sinh doanh thu.</span></p></div>
+</div>
+<div class="ins">
+<div><b><span class="en">M12 → M10</span><span class="vi">T12 → T10</span></b><span class="en">Channel A payback if the partner fee falls by a quarter.</span><span class="vi">Kênh A hòa vốn sớm hơn nếu phí đối tác giảm một phần tư.</span></div>
+<div><b>3×</b><span class="en">Average revenue per customer vs the median: a few large customers carry each channel.</span><span class="vi">Doanh thu bình quân so với trung vị: vài khách lớn gánh cả kênh.</span></div>
+<div><b>50%</b><span class="en">of Channel A customers never generate revenue: optimize the activation rate first, not volume.</span><span class="vi">khách Kênh A không phát sinh doanh thu: tối ưu tỷ lệ kích hoạt trước, không phải tăng số lượng.</span></div>
+</div>
+<div class="tools"><span>SQL</span><span>Cohort analysis</span><span>Excel (formula-driven)</span><span>Scenarios</span></div>
+</div>
+</div>
+</article>
+</div></section>
+
+<style>
+.more{padding:64px 0}
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column}
+.card.wide{grid-column:1/-1}
+.card .sbar{padding:16px 22px}.card .sbar h3{font-size:21px}
+.card .cb{padding:16px 22px 22px;display:flex;flex-direction:column;gap:12px}
+.card .cb>p{font-size:15px;margin:0;color:var(--mute)}
+.tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.tile{background:var(--lav);border-radius:10px;padding:10px}.tile b{display:block;font-size:22px;font-weight:800;color:var(--navy)}.tile small{font-size:12px;color:var(--mute);display:block;line-height:1.3}
+.seg{display:flex;gap:4px;flex-wrap:wrap;background:var(--lav);border-radius:999px;padding:3px;align-self:flex-start}
+.seg button{border:0;background:none;color:var(--mute);border-radius:999px;padding:6px 14px;min-height:34px;font-size:13px;font-weight:700}
+.seg button[aria-pressed=true]{background:var(--blue);color:#fff}
+.pnl{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:20px;align-items:start}
+.pnl table td,.pnl table th{white-space:nowrap}
+.pnl tr.h td{background:var(--lav);font-weight:800;color:var(--navy);font-size:12.5px}
+.pnl tr.t td{font-weight:800}.pnl tr.t td:not(:first-child){color:var(--navy)}
+.neg{color:var(--coral)!important}.pos{color:var(--green)!important}
+.tree{display:flex;flex-direction:column;gap:6px;font-size:14px}
+.tree div{display:flex;justify-content:space-between;gap:10px;padding:9px 12px;background:var(--lav);border-radius:8px;border-inline-start:4px solid var(--blue3)}
+.tree div:first-child{background:var(--blue);color:#fff;border-color:var(--blue)}.tree div:first-child b{color:#fff}
+.tree div b{color:var(--blue);white-space:nowrap}
+.tree .l2{margin-inline-start:16px}.tree .l3{margin-inline-start:32px}.tree .l4{margin-inline-start:48px}
+@media(max-width:900px){.cards{grid-template-columns:minmax(0,1fr)}.pnl{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:520px){.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}.tree .l3,.tree .l4{margin-inline-start:20px}}
+</style>
+<section class="more" id="more"><div class="wrap">
+<div class="sh"><h2><span class="en">More work</span><span class="vi">Các dự án khác</span></h2><p><span class="en">Recurring reports and planning models</span><span class="vi">Báo cáo định kỳ và mô hình kế hoạch</span></p></div>
+<div class="cards">
+
+<article class="card wide">
+<div class="sbar"><span class="chip"><span class="en">Monthly &amp; quarterly</span><span class="vi">Tháng &amp; quý</span></span><h3><span class="en">Channel P&amp;L: what each channel earns after its costs</span><span class="vi">P&amp;L theo kênh: mỗi kênh lãi bao nhiêu sau chi phí</span></h3></div>
+<div class="cb">
+<p><span class="en">One workbook joining account, revenue and every cost line, laid out as a real P&amp;L: results, net revenue, costs, then contribution and cost per active customer.</span><span class="vi">Một file gộp dữ liệu tài khoản, doanh thu và mọi dòng chi phí, trình bày đúng dạng P&amp;L: kết quả, doanh thu thuần, chi phí, rồi lợi nhuận đóng góp và chi phí/khách active.</span></p>
+<div class="seg" role="group" aria-label="Period" id="pnlseg"></div>
+<div class="pnl"><div class="scroll"><table id="pnltab"></table></div>
+<div class="box"><h4><span class="en">Contribution by quarter (m VND)</span><span class="vi">Lợi nhuận đóng góp theo quý (triệu đ)</span></h4><div class="legend" id="lg-pnl"></div><svg id="pnlc" width="100%" height="230" role="img" aria-label="Contribution by channel and quarter"></svg><p class="cap"><span class="en">Contribution = net revenue − acquisition and incentive costs.</span><span class="vi">Đóng góp = doanh thu thuần − chi phí thu hút và ưu đãi.</span></p></div></div>
+<div class="tools"><span>Excel</span><span>SQL</span><span>Formula-driven model</span></div>
+</div></article>
+
+<article class="card">
+<div class="sbar"><span class="chip"><span class="en">Weekly report</span><span class="vi">Báo cáo tuần</span></span><h3><span class="en">A one-page KPI scorecard</span><span class="vi">Scorecard KPI trên một trang</span></h3></div>
+<div class="cb">
+<p><span class="en">Weekly KPI progress report. Red and green mean only “below/above target”.</span><span class="vi">Báo cáo tiến độ KPI tuần. Đỏ/xanh chỉ có nghĩa “dưới/trên KPI”.</span></p>
+<div class="tiles" id="score"></div>
+<div class="scroll"><table id="ptab"></table></div>
+<div class="tools"><span>SQL</span><span>Superset</span><span>PowerPoint</span></div>
+</div></article>
+
+<article class="card">
+<div class="sbar"><span class="chip"><span class="en">Program design</span><span class="vi">Thiết kế chương trình</span></span><h3><span class="en">Reward tiers that pay back within a year</span><span class="vi">Bảng thưởng hòa vốn trong một năm</span></h3></div>
+<div class="cb">
+<p><span class="en">An incentive for customers who move their assets from another broker. I benchmarked overseas brokers' transfer offers, then sized each tier so the median customer pays back in under 12 months and the reward beats the customer's own transfer cost.</span><span class="vi">Chương trình thưởng cho khách hàng chuyển tài sản từ công ty khác. Tôi benchmark các chương trình chuyển tài sản ở nước ngoài, rồi đặt mức thưởng từng bậc để khách trung vị hòa vốn dưới 12 tháng và thưởng cao hơn chi phí chuyển của khách.</span></p>
+<div class="scroll"><table id="tiertab"></table></div>
+<div id="tiers"></div>
+<p class="cap"><span class="en">Bar = months to pay back the reward (median customer). Red line = 12-month limit.</span><span class="vi">Thanh = số tháng hòa vốn (khách trung vị). Vạch đỏ = giới hạn 12 tháng.</span></p>
+<div class="tools"><span>Excel scenarios</span><span>Competitor benchmark</span><span>Superset</span></div>
+</div></article>
+
+<article class="card wide">
+<div class="sbar"><span class="chip"><span class="en">Annual planning</span><span class="vi">Kế hoạch năm</span></span><h3><span class="en">From a profit target to customer KPIs</span><span class="vi">Từ mục tiêu lợi nhuận đến KPI khách hàng</span></h3></div>
+<div class="cb">
+<p><span class="en">Next year's targets worked backwards from profit: the revenue needed, the loan balance and trading value behind it, then how many customers must trade. Three scenarios, one driver tree.</span><span class="vi">KPI năm sau suy ngược từ lợi nhuận: doanh thu cần có, dư nợ và giá trị giao dịch phía sau, rồi số khách cần giao dịch. Ba kịch bản, một cây chỉ tiêu.</span></p>
+<div class="seg" role="group" aria-label="Scenario" id="kbseg"></div>
+<div class="tree" id="tree"></div>
+<div class="tools"><span>Excel driver model</span><span>Cohort retention</span><span>PowerPoint</span></div>
+</div></article>
+</div>
+</div></section>
+
+<style>
+.about{background:light-dark(#0E1E4A,#070d24);color:#DCE0FF;padding:64px 0}
+.about h2{color:#fff;font-size:clamp(26px,3vw,36px);margin-bottom:16px}
+.about .wrap{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:48px}
+.about ul{margin:0;padding:0;list-style:none}.about li{padding:10px 0 10px 28px;border-bottom:1px solid rgba(255,255,255,.12);position:relative}
+.about li::before{content:"";position:absolute;left:0;top:17px;width:12px;height:12px;border-radius:50%;background:#7C86F7}
+.about .tools span{background:rgba(255,255,255,.1);color:#fff}
+.about a{color:#fff}
+@media(max-width:900px){.about .wrap{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="about" id="about"><div class="wrap">
+<div>
+<h2><span class="en">How I work</span><span class="vi">Cách tôi làm việc</span></h2>
+<ul>
+<li><span class="en">Start from the decision the reader has to make, then pick the one chart that answers it.</span><span class="vi">Bắt đầu từ quyết định người đọc cần đưa ra, rồi chọn một biểu đồ trả lời đúng câu hỏi đó.</span></li>
+<li><span class="en">Headlines state the finding, not the topic.</span><span class="vi">Tiêu đề nêu kết luận, không chỉ nêu chủ đề.</span></li>
+<li><span class="en">Models stay formula-driven so the next person can audit and update them.</span><span class="vi">Mô hình luôn dùng công thức để người sau kiểm tra và cập nhật được.</span></li>
+</ul>
+</div>
+<div>
+<h2><span class="en">Toolkit</span><span class="vi">Công cụ</span></h2>
+<div class="tools"><span>SQL (MSSQL)</span><span>Superset</span><span>Excel / Google Sheets</span><span>PowerPoint</span><span>Canva</span><span>GA4</span><span>MMP attribution</span><span>CDP journeys</span></div>
+<p style="margin-top:20px"><span class="en">BA in Communication &amp; Media Science, Corvinus University of Budapest (with distinction).</span><span class="vi">Cử nhân Khoa học Truyền thông, Đại học Corvinus Budapest (bằng Xuất sắc).</span></p>
+<p><a href="mailto:lamthanhle.22@gmail.com">lamthanhle.22@gmail.com</a> · <a href="https://www.linkedin.com/in/lamle0202">LinkedIn</a></p>
+</div>
+</div></section>
+<div id="tip" role="status" aria-live="polite"></div>
+
+<script>
+{
+const D=document,L=()=>D.documentElement.lang,t=(en,vi)=>L()==='vi'?vi:en;
+const css=v=>getComputedStyle(D.documentElement).getPropertyValue(v).trim();
+const nf=(n,d=0)=>Number(n).toLocaleString(L()==='vi'?'vi-VN':'en-US',{minimumFractionDigits:d,maximumFractionDigits:d});
+const k1=n=>Number(n).toLocaleString(L()==='vi'?'vi-VN':'en-US',{maximumFractionDigits:1});
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const tip=D.getElementById('tip');
+const showTip=(e,html)=>{tip.innerHTML=html;tip.style.opacity=1;tip.style.left=Math.min(e.clientX+14,innerWidth-250)+'px';tip.style.top=(e.clientY+14)+'px'};
+const hideTip=()=>tip.style.opacity=0;
+const CH=[{en:'Channel A',vi:'Kênh A',c:'--blue'},{en:'Channel B',vi:'Kênh B',c:'--coral'},{en:'Channel C',vi:'Kênh C',c:'--amber'}];
+const cn=i=>t(CH[i].en,CH[i].vi);
+
+/* ---- synthetic data (all values invented) ---- */
+const steps=[['Sign-up screen','Màn hình đăng ký',50000,'n'],['Tap “Start”','Nhấn “Bắt đầu”',45000,'d'],['Contact details','Nhập thông tin liên lạc',42000,'e'],['ID scan guide','Hướng dẫn chụp giấy tờ',40000,'d'],['Open scanner','Vào màn hình chụp',36000,'d'],['ID front','Chụp mặt trước',27000,'e'],['ID back','Chụp mặt sau',26000,'n'],['Face match','Đối chiếu khuôn mặt',24000,'e'],['Review details','Xem thông tin',23500,'n'],['Confirm details','Xác nhận thông tin',21000,'e'],['Services & account','Dịch vụ & tài khoản',19000,'d'],['Completed','Hoàn thành',17500,'n']];
+const stepNo=['1','2','3','4','5','6','7','8','9','10','11–15','16'];
+const causes=[['Blurry or glare photo','Ảnh mờ hoặc lóa',50],['ID type not supported','Loại giấy tờ chưa hỗ trợ',30],['Scan timeout','Quá thời gian quét',20]];
+const retry=[['1',50],['2',20],['3',10],['4',5],['5',5],['6+',10]];
+const fixes=[['Live photo-quality check at capture','Kiểm tra chất lượng ảnh ngay khi chụp',4000,'lo'],['Accept more ID types','Hỗ trợ thêm loại giấy tờ',2500,'md'],['Shorter sign-up screen','Rút gọn màn hình đăng ký',1500,'lo'],['Pre-fill contact details','Tự điền sẵn thông tin liên lạc',1000,'lo'],['Faster face match','Tăng tốc đối chiếu khuôn mặt',1000,'hi']];
+const ages=['18–21','22–24','25–29','30–34','35–39','40–44','45–49','50+'];
+const P=[
+ {vol:[1000,1500,2000,3000,4000,3000,2000,1000],act:[10,15,20,30,40,40,40,20],avg:25,band:[3,6],bandL:'30–49',dev:[40,35,15,30,25,20],ex:[2],
+  devRule:['Exclude older iOS','Loại iOS đời cũ'],share:60,m:[40,20],cap:75,fund:50,
+  acts:[['Measure the match rate weekly; pause sub-sources off-persona two weeks running.','Đo tỷ lệ trùng hằng tuần; tạm dừng nguồn con lệch chân dung 2 tuần liên tiếp.'],['Ask each partner whether it can filter devices by source.','Hỏi từng đối tác khả năng lọc thiết bị theo nguồn.']]},
+ {vol:[5000,4000,3000,2000,2000,1000,1000,500],act:[30,30,30,20,15,10,10,5],avg:20,band:[0,2],bandL:'18–29',dev:[20,25,30,10,20,5],ex:[3,5],
+  devRule:['Exclude Android brand X & budget Android','Loại Android hãng X & Android giá rẻ'],share:30,m:[30,10],cap:55,fund:40,
+  acts:[['Limit ad targeting to ages 18–29 and drop the two weakest Android groups.','Giới hạn quảng cáo ở 18–29 tuổi, loại hai nhóm Android kém nhất.'],['Move budget toward the best-converting device group.','Dồn ngân sách cho nhóm thiết bị chuyển đổi tốt nhất.']]},
+ {vol:[2000,2000,3000,3000,2000,2000,1000,1000],act:[20,30,50,50,50,30,20,10],avg:35,band:[2,4],bandL:'25–39',dev:[50,45,40,35,30,10],ex:[5],
+  devRule:['Exclude budget Android','Loại Android giá rẻ'],share:45,m:[50,25],cap:65,fund:60,
+  acts:[['Aim content and brand campaigns at ages 25–39.','Nội dung và chiến dịch thương hiệu nhắm 25–39 tuổi.'],['Use the persona to pick topics, channels and creators.','Dùng chân dung để chọn chủ đề, kênh và người sáng tạo nội dung.']]}];
+const devN=[['Premium iOS','iOS cao cấp'],['Mid iOS','iOS tầm trung'],['Older iOS','iOS đời cũ'],['Android brand X','Android hãng X'],['Other Android','Android khác'],['Budget Android','Android giá rẻ']];
+const ltv=[{a:21,r:.95,cac:200},{a:35,r:.95,cac:100},{a:28,r:.95,cac:150}];
+ltv.forEach((s,i)=>{let c=0;s.cum=[];for(let m=0;m<24;m++){c+=s.a*s.r**m;s.cum.push(c-s.cac)}s.pay=s.cum.findIndex(v=>v>=0);s.cum=s.cum.map(Math.round);s.max=Math.round((s.cum[23]+s.cac)*.25);Object.assign(s,CH[i])});
+const conc=[[70,50],[60,30],[65,40]];
+const score=[['New accounts','Mở mới',2000,2500,''],['Persona match','Trùng chân dung',40,80,'%'],['Funded','Nạp tiền',500,1000,''],['Active','Active',400,500,'']];
+const pt=[['Partner A',600,60],['Partner B',400,120],['Partner C',300,120],['Partner D',100,50],['Partner E',500,50]];
+const Q=['Q1','Q2','Q3','Q4'];
+/* P&L drivers per channel per quarter */
+const PL={new:[[6000,5000,4000,3000],[3000,3000,2000,2000],[5000,4000,4000,3000]],act:[[1500,1200,1000,800],[1200,1200,800,800],[1500,1200,1200,900]],
+ rpa:[400,1000,600],fee:[.4,.4,.4],cpn:[100,0,60],brand:[0,200,0],inc:[100,100,100],plat:10};
+const tiers=[['50–100M',100,6,3],['100–300M',300,8,5],['300M–1B','1M',10,6],['1–3B','3M',11,8],['3–10B','8M',9,10],['>10B','20M',10,12]];
+const kb={KB1:[50,100,[150,50],[1000,50000],[20,5,15],60],KB2:[60,120,[180,60],[1200,60000],[20,5,20],80],KB3:[70,140,[210,70],[1400,70000],[20,5,25],100]};
+const on={ltv:[1,1,1],pnl:[1,1,1]};let pc=0;
+
+/* ---- helpers ---- */
+const bar=(w,col)=>`<div class="trk"><i class="grow" style="--w:${w}%;background:${col}"></i></div>`;
+function legendBtns(id,key,redraw){const el=D.getElementById(id);el.innerHTML=CH.map((s,i)=>`<button data-i="${i}" aria-pressed="${!!on[key][i]}"><i style="background:var(${s.c})"></i>${cn(i)}</button>`).join('');
+ el.onclick=e=>{const b=e.target.closest('button');if(!b)return;const i=+b.dataset.i;if(on[key].filter(Boolean).length===1&&on[key][i])return;on[key][i]=on[key][i]?0:1;redraw()}}
+function animLines(svg){if(RM)return;svg.querySelectorAll('.ln').forEach(l=>{const len=l.getTotalLength();l.style.strokeDasharray=len;l.style.strokeDashoffset=len;l.getBoundingClientRect();l.style.transition='stroke-dashoffset 1.2s ease';requestAnimationFrame(()=>l.style.strokeDashoffset=0)})}
+function lines(svg,labels,series,opt){
+ const w=svg.clientWidth||600,h=+svg.getAttribute('height'),p={l:42,r:16,t:14,b:28};
+ const x=i=>p.l+(w-p.l-p.r)*i/(labels.length-1),y=v=>p.t+(h-p.t-p.b)*(1-(v-opt.lo)/(opt.hi-opt.lo));
+ let g='';opt.ticks.forEach(v=>{g+=`<line x1="${p.l}" x2="${w-p.r}" y1="${y(v)}" y2="${y(v)}" stroke="${css('--line')}" stroke-width="${v===0?2:1}" ${v===0?'':'stroke-dasharray="3 4"'}/><text x="${p.l-8}" y="${y(v)+4}" font-size="11" text-anchor="end" fill="${css('--mute')}">${v}</text>`});
+ const every=Math.ceil(labels.length/(w<480?6:12));
+ labels.forEach((l,i)=>{if(i%every===0||i===labels.length-1)g+=`<text x="${x(i)}" y="${h-8}" font-size="11" text-anchor="middle" fill="${css('--mute')}">${l}</text>`});
+ series.forEach((s,k)=>{if(!s.show)return;g+=`<polyline class="ln" fill="none" stroke="${css(s.c)}" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" points="${s.v.map((v,i)=>x(i)+','+y(v)).join(' ')}"/>`;
+  if(s.mark>=0)g+=`<circle cx="${x(s.mark)}" cy="${y(0)}" r="6" fill="${css(s.c)}" stroke="${css('--card')}" stroke-width="2"/><text x="${x(s.mark)}" y="${y(0)+(k===2?-12:20)}" font-size="11.5" font-weight="700" text-anchor="middle" fill="${css(s.c)}">${s.markLabel}</text>`});
+ g+=`<line class="cur" y1="${p.t}" y2="${h-p.b}" stroke="${css('--navy')}" opacity="0"/>`;svg.innerHTML=g;animLines(svg);
+ const cur=svg.querySelector('.cur');
+ svg.onpointermove=e=>{const r=svg.getBoundingClientRect(),i=Math.max(0,Math.min(labels.length-1,Math.round((e.clientX-r.left-p.l)/(w-p.l-p.r)*(labels.length-1))));cur.setAttribute('x1',x(i));cur.setAttribute('x2',x(i));cur.setAttribute('opacity',.35);
+  showTip(e,`<b>${opt.xname(i)}</b><br>`+series.filter(s=>s.show).map(s=>`<span style="color:${css(s.c)}">●</span> ${s.name}: <b>${nf(s.v[i])}</b>`).join('<br>'))};
+ svg.onpointerleave=()=>{cur.setAttribute('opacity',0);hideTip()}}
+
+function deco(){const s=D.getElementById('deco'),w=s.clientWidth,h=s.clientHeight;if(!w||w<900){s.innerHTML='';return}const n=9,bw=Math.max(18,w*.022),gap=bw*1.15,x0=w-n*(bw+gap)-10;let g='';const pts=[];
+ for(let i=0;i<n;i++){const hh=h*(.14+.6*Math.pow(i/(n-1),1.4)),x=x0+i*(bw+gap),yy=h-hh;pts.push([x+bw/2,yy]);g+=`<rect x="${x}" y="${yy}" width="${bw}" height="${hh+20}" rx="${bw/2}" fill="${i%3===1?'none':'rgba(255,255,255,'+(.05+.07*(i%3))+')'}" stroke="rgba(255,255,255,.18)"/>`}
+ g+=`<polyline points="${pts.map(p=>p.join(',')).join(' ')}" fill="none" stroke="rgba(255,210,122,.55)" stroke-width="3" stroke-dasharray="2 8" stroke-linecap="round"/><circle cx="${pts.at(-1)[0]}" cy="${pts.at(-1)[1]}" r="10" fill="#EE4656"/>`;s.innerHTML=g}
+
+/* ---- case 1 ---- */
+function heroBars(){const st=50000,rows=[[t('Started','Bắt đầu'),st,'#C9CDF8'],[t('Completed today','Hoàn thành hiện tại'),17500,'#7C86F7'],[t('Completed after optimization','Hoàn thành sau khi tối ưu'),27500,'#2F3BEB']];
+ D.getElementById('herobars').innerHTML=rows.map(r=>`<div style="margin-top:12px"><div style="display:flex;justify-content:space-between;font-size:13px;color:#5F6784"><span>${r[0]}</span><b style="color:#0E1E4A">${nf(r[1])}</b></div><div class="trk" style="height:18px;background:#E8EAF7;margin-top:4px"><i class="grow" style="--w:${r[1]/st*100}%;background:${r[2]}"></i></div></div>`).join('')}
+function stepsR(){const col={n:'var(--blue)',d:'var(--amber)',e:'var(--coral)'},st=steps[0][2];
+ D.getElementById('steps').innerHTML=steps.map((s,i)=>{const prev=i?steps[i-1][2]:s[2],drop=i?Math.round((prev-s[2])/prev*100):0;
+ return `<div class="row st" data-i="${i}" style="grid-template-columns:minmax(0,11em) minmax(0,1fr) 6.6em"><span>${stepNo[i]}. ${t(s[0],s[1])}</span>${bar(s[2]/st*100,col[s[3]])}<span style="text-align:end;white-space:nowrap"><b>${nf(s[2])}</b>${drop&&s[3]!=='n'?` <span style="color:${col[s[3]]};font-weight:700">−${drop}%</span>`:''}</span></div>`}).join('');
+ D.querySelectorAll('#steps .st').forEach(r=>{r.onpointermove=e=>{const i=+r.dataset.i,s=steps[i],prev=i?steps[i-1][2]:s[2];showTip(e,`<b>${t('Step','Bước')} ${stepNo[i]}: ${t(s[0],s[1])}</b><br>${nf(s[2])} ${t('users','người')} · ${nf(s[2]/st*100,1)}% ${t('of start','so với đầu phễu')}${i?`<br>${t('Lost here','Mất ở bước này')}: ${nf(prev-s[2])}`:''}`)};r.onpointerleave=hideTip})}
+function ekycSmall(){D.getElementById('cause').innerHTML=causes.map((c,i)=>`<div class="row" style="grid-template-columns:minmax(0,9em) minmax(0,1fr) 3em"><span>${t(c[0],c[1])}</span>${bar(c[2],i?'var(--blue2)':'var(--coral)')}<b style="text-align:end">${c[2]}%</b></div>`).join('');
+ D.getElementById('retry').innerHTML=retry.map(r=>`<div class="row" style="grid-template-columns:4.5em minmax(0,1fr) 3em"><span>${r[0]} ${t(r[0]==='1'?'try':'tries','lần')}</span>${bar(r[1]/50*100,r[0]==='1'?'var(--blue)':'var(--blue2)')}<b style="text-align:end">${r[1]}%</b></div>`).join('');
+ const mx=fixes[0][2],ef={lo:t('Low effort','Dễ'),md:t('Medium','Vừa'),hi:t('High effort','Khó')};
+ D.getElementById('fixes').innerHTML=fixes.map((f,i)=>`<div class="fix"><span class="n">${i+1}</span><span><b>${t(f[0],f[1])}</b>${bar(f[2]/mx*100,'var(--blue)')}</span><span class="eff ${f[3]}">${ef[f[3]]}</span><b style="text-align:end;color:var(--green)">+${nf(f[2])}</b></div>`).join('')+`<p class="cap">${t('Total: +10,000 completions per month at a 50% recovery assumption.','Tổng: +10.000 KH hoàn thành mỗi tháng, giả định thu hồi 50%.')}</p>`}
+
+/* ---- case 2 ---- */
+function personaR(){const d=P[pc];
+ D.getElementById('ptabs').innerHTML=CH.map((c,i)=>`<button data-i="${i}" aria-pressed="${i===pc}">${cn(i)}</button>`).join('');
+ const lift=(d.m[0]/d.m[1]).toFixed(1);
+ D.getElementById('pk').innerHTML=[
+  [t('New accounts matching','Tài khoản mới trùng'),d.share+'%',t('target 80%','mục tiêu 80%'),'bad'],
+  [t('Activation, matched','Kích hoạt, nhóm trùng'),nf(d.m[0])+'%',t('vs ','so với ')+nf(d.m[1])+'% · '+nf(d.m[0]/d.m[1],1)+'×',''],
+  [t('Active customers captured','KH active nằm trong chân dung'),d.cap+'%',t('of the channel','của kênh'),'good'],
+  [t('Funded, matched group','Nạp tiền, nhóm trùng'),d.fund+'%',t('target 80%','mục tiêu 80%'),'bad']
+ ].map(k=>`<div class="kc ${k[3]}"><small>${k[0]}</small><b>${k[1]}</b><small>${k[2]}</small></div>`).join('');
+ D.getElementById('pp').innerHTML=`<div class="prow"><span>${t('Age','Độ tuổi')}</span><span class="pill">${d.bandL}</span></div><div class="prow"><span>${t('Device','Thiết bị')}</span><span class="pill">${t(...d.devRule)}</span></div>`;
+ D.getElementById('pa').innerHTML=d.acts.map(a=>`<li>${t(...a)}</li>`).join('');
+ const svg=D.getElementById('age'),w=svg.clientWidth||600,h=260,p={l:44,r:40,t:16,b:30},n=ages.length,cw=(w-p.l-p.r)/n,maxV=6000,maxA=60;
+ const x=i=>p.l+cw*i+cw/2,yv=v=>h-p.b-(h-p.t-p.b)*v/maxV,ya=v=>h-p.b-(h-p.t-p.b)*v/maxA;
+ let g=`<rect x="${p.l+cw*d.band[0]}" y="${p.t-6}" width="${cw*(d.band[1]-d.band[0]+1)}" height="${h-p.b-p.t+6}" fill="${css('--amber')}" opacity=".14" rx="6"/><text x="${p.l+cw*(d.band[0]+d.band[1]+1)/2}" y="${p.t+6}" text-anchor="middle" font-size="11.5" font-weight="700" fill="${css('--amber')}">${t('Target','Chọn')} ${d.bandL}</text>`;
+ [0,20,40,60].forEach(v=>g+=`<text x="${w-p.r+6}" y="${ya(v)+4}" font-size="11" fill="${css('--mute')}">${v}%</text>`);
+ [0,2000,4000,6000].forEach(v=>g+=`<line x1="${p.l}" x2="${w-p.r}" y1="${yv(v)}" y2="${yv(v)}" stroke="${css('--line')}" stroke-dasharray="3 4"/><text x="${p.l-6}" y="${yv(v)+4}" font-size="11" text-anchor="end" fill="${css('--mute')}">${v/1000}k</text>`);
+ d.vol.forEach((v,i)=>{g+=`<rect class="vb" data-i="${i}" x="${x(i)-cw*.3}" y="${yv(v)}" width="${cw*.6}" height="${h-p.b-yv(v)}" rx="4" fill="${css('--blue3')}"/><text x="${x(i)}" y="${h-10}" font-size="11" text-anchor="middle" fill="${css('--mute')}" font-weight="${i>=d.band[0]&&i<=d.band[1]?700:400}">${ages[i]}</text>`});
+ g+=`<line x1="${p.l}" x2="${w-p.r}" y1="${ya(d.avg)}" y2="${ya(d.avg)}" stroke="${css('--navy')}" stroke-dasharray="6 5"/><text x="${p.l+4}" y="${ya(d.avg)-6}" font-size="11" font-weight="600" fill="${css('--navy')}">${t('Channel avg','BQ kênh')} ${nf(d.avg,1)}%</text>`;
+ g+=`<polyline class="ln" fill="none" stroke="${css('--blue')}" stroke-width="3" points="${d.act.map((v,i)=>x(i)+','+ya(v)).join(' ')}"/>`;
+ d.act.forEach((v,i)=>{const inB=i>=d.band[0]&&i<=d.band[1];g+=`<circle cx="${x(i)}" cy="${ya(v)}" r="${inB?5:4}" fill="${inB?css('--blue'):css('--card')}" stroke="${css('--blue')}" stroke-width="2"/><text x="${x(i)}" y="${ya(v)-10}" font-size="11" font-weight="700" text-anchor="middle" fill="${css('--blue')}">${v}%</text>`});
+ svg.innerHTML=g;animLines(svg);
+ svg.querySelectorAll('.vb').forEach(b=>{b.onpointermove=e=>{const i=+b.dataset.i;showTip(e,`<b>${t('Age','Tuổi')} ${ages[i]}</b><br>${t('New accounts','Tài khoản mở')}: <b>${nf(d.vol[i])}</b><br>${t('Activation','Kích hoạt')}: <b>${d.act[i]}%</b>`)};b.onpointerleave=hideTip});
+ const davg=d.dev.reduce((a,b)=>a+b)/d.dev.length;
+ D.getElementById('dev').innerHTML=d.dev.map((v,i)=>{const ex=d.ex.includes(i);return `<div class="row" style="grid-template-columns:minmax(0,9em) minmax(0,1fr) 3em"><span style="${ex?'color:var(--mute);text-decoration:line-through':''}">${t(...devN[i])}</span><div class="trk"><i class="grow" style="--w:${v/55*100}%;background:${ex?'var(--blue3)':'var(--blue)'}"></i><i class="tick" style="left:${davg/55*100}%"></i></div><b style="text-align:end">${v}%</b></div>`}).join('')}
+
+/* ---- case 3 ---- */
+function ltvR(){D.getElementById('paycards').innerHTML=ltv.map((s,i)=>`<div class="kc ${s.pay<=6?'good':'bad'}"><small>${cn(i)} · ${t('payback','hòa vốn')}</small><b>${t('Month ','Tháng ')+s.pay}</b><small>${t('cost','chi phí')} ${s.cac}k · ${t('ceiling','trần')} ${s.max}k</small></div>`).join('');
+ legendBtns('lg-ltv','ltv',ltvR);lines(D.getElementById('ltvc'),[...Array(24).keys()].map(i=>t('M','T')+i),ltv.map((s,i)=>({v:s.cum,c:s.c,show:on.ltv[i],name:cn(i),mark:s.pay,markLabel:t('M'+s.pay,'T'+s.pay)})),{lo:-200,hi:500,ticks:[-200,-100,0,100,200,300,400,500],xname:i=>t('Month '+i,'Tháng '+i)});
+ D.getElementById('cac').innerHTML=ltv.map((s,i)=>{const over=s.cac>s.max*1.05,ratio=s.cac/s.max;return `<div style="margin:10px 0;font-size:13px"><div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap"><b style="font-size:14px">${cn(i)}</b><span>${s.cac}k / ${s.max}k · <b style="color:${over?'var(--coral)':'var(--green)'}">${over?nf(ratio,1)+'× '+t('the ceiling','mức trần'):ratio<.95?t('room to spend','còn dư địa'):t('at the ceiling','sát mức trần')}</b></span></div><div class="trk" style="margin-top:5px"><i class="grow" style="--w:${Math.min(s.cac/200*100,100)}%;background:${over?'var(--coral)':'var(--green)'}"></i><i class="tick" style="left:${s.max/200*100}%"></i></div></div>`}).join('')+`<p class="cap">${t('Black tick = ceiling: 25% of 24-month net revenue.','Vạch đen = mức trần: 25% doanh thu ròng 24 tháng.')}</p>`;
+ D.getElementById('conc').innerHTML=conc.map((c,i)=>`<div style="margin:8px 0;font-size:13px"><b style="font-size:14px">${cn(i)}</b><div class="row" style="grid-template-columns:minmax(0,1fr) 3em;margin:3px 0">${bar(c[0],'var(--navy)')}<b style="text-align:end">${c[0]}%</b></div><div class="row" style="grid-template-columns:minmax(0,1fr) 3em;margin:3px 0">${bar(c[1],'var(--blue3)')}<b style="text-align:end">${c[1]}%</b></div></div>`).join('')}
+
+/* ---- P&L ---- */
+let pk='YTD';
+function plCalc(qs){return CH.map((c,j)=>{const nw=qs.reduce((a,q)=>a+PL.new[j][q],0),ac=qs.reduce((a,q)=>a+PL.act[j][q],0);const rev=ac*PL.rpa[j]/1000,fee=rev*PL.fee[j],int=rev-fee;
+ const media=nw*PL.cpn[j]/1000+ac*PL.brand[j]/1000,inc=ac*PL.inc[j]/1000,plat=nw*PL.plat/1000,cost=media+inc+plat;return {nw,ac,ar:ac/nw,fee,int,rev,media,inc,plat,cost,ctb:rev-cost,cpa:cost/ac*1000,roi:rev/cost}})}
+function pnlR(){D.getElementById('pnlseg').innerHTML=['YTD',...Q].map(k=>`<button data-k="${k}" aria-pressed="${k===pk}">${k==='YTD'?t('Year to date','Lũy kế năm'):k}</button>`).join('');
+ const qs=pk==='YTD'?[0,1,2,3]:[Q.indexOf(pk)],r=plCalc(qs);const tot=['nw','ac','fee','int','rev','media','inc','plat','cost','ctb'].reduce((o,k)=>(o[k]=r.reduce((a,x)=>a+x[k],0),o),{});tot.ar=tot.ac/tot.nw;tot.cpa=tot.cost/tot.ac*1000;tot.roi=tot.rev/tot.cost;const cols=[...r,tot];
+ const m=v=>nf(Math.round(v)),row=(lab,f,cls='')=>`<tr class="${cls}"><td>${lab}</td>${cols.map(c=>{const v=f(c);return `<td${typeof v==='object'?` class="${v.c}"`:''}>${typeof v==='object'?v.t:v}</td>`}).join('')}</tr>`,hd=lab=>`<tr class="h"><td colspan="5">${lab}</td></tr>`;
+ D.getElementById('pnltab').innerHTML=`<thead><tr><th>${t('m VND','triệu đ')}</th>${CH.map((c,i)=>`<th>${cn(i)}</th>`).join('')}<th>${t('Total','Tổng')}</th></tr></thead><tbody>`+
+ hd(t('I. Results','I. Kết quả'))+row(t('New accounts','Mở mới'),c=>nf(c.nw))+row(t('Active customers','Khách active'),c=>nf(c.ac))+row(t('Active rate','Tỷ lệ active'),c=>nf(c.ar*100,1)+'%')+
+ hd(t('II. Net revenue','II. Doanh thu thuần'))+row(t('Trading fees','Phí giao dịch'),c=>m(c.fee))+row(t('Margin interest','Lãi ký quỹ'),c=>m(c.int))+row(t('Total net revenue','Tổng doanh thu thuần'),c=>m(c.rev),'t')+
+ hd(t('III. Costs','III. Chi phí'))+row(t('Partner, media & brand','Đối tác, quảng cáo, thương hiệu'),c=>m(c.media))+row(t('Customer incentives','Ưu đãi khách hàng'),c=>m(c.inc))+row(t('Platform & tracking','Nền tảng & đo lường'),c=>m(c.plat))+row(t('Total costs','Tổng chi phí'),c=>m(c.cost),'t')+
+ hd(t('IV. Efficiency','IV. Hiệu quả'))+row(t('Contribution','Lợi nhuận đóng góp'),c=>({t:m(c.ctb),c:c.ctb<0?'neg':'pos'}),'t')+row(t('Cost per active (k)','Chi phí/khách active (nghìn)'),c=>m(c.cpa))+row(t('Revenue / cost','Doanh thu / chi phí'),c=>({t:nf(c.roi,2)+'×',c:c.roi<1?'neg':'pos'}))+`</tbody>`;
+ legendBtns('lg-pnl','pnl',pnlR);
+ const svg=D.getElementById('pnlc'),w=svg.clientWidth||400,h=230,p={l:44,r:8,t:10,b:26},data=Q.map((_,q)=>plCalc([q]).map(x=>x.ctb));
+ const vals=data.flat(),lo=Math.min(0,...vals)*1.15,hi=Math.max(...vals)*1.15,y=v=>p.t+(h-p.t-p.b)*(hi-v)/(hi-lo),gw=(w-p.l-p.r)/4,vis=CH.map((_,j)=>j).filter(j=>on.pnl[j]),bw=gw*.7/vis.length;
+ let g='';[lo,0,hi].forEach(v=>g+=`<line x1="${p.l}" x2="${w-p.r}" y1="${y(v)}" y2="${y(v)}" stroke="${css('--line')}" stroke-width="${v===0?2:1}"/><text x="${p.l-6}" y="${y(v)+4}" text-anchor="end" font-size="11" fill="${css('--mute')}">${nf(Math.round(v))}</text>`);
+ data.forEach((d,q)=>{vis.forEach((j,k)=>{const v=d[j],x0=p.l+gw*q+gw*.15+bw*k;g+=`<rect class="pb" data-q="${q}" data-j="${j}" x="${x0}" y="${Math.min(y(v),y(0))}" width="${bw-3}" height="${Math.abs(y(v)-y(0))}" rx="3" fill="${css(CH[j].c)}"/>`});g+=`<text x="${p.l+gw*q+gw/2}" y="${h-8}" text-anchor="middle" font-size="11.5" font-weight="600" fill="${css('--mute')}">${Q[q]}</text>`});
+ svg.innerHTML=g;svg.querySelectorAll('.pb').forEach(b=>{b.onpointermove=e=>{const q=+b.dataset.q,j=+b.dataset.j;showTip(e,`<b>${Q[q]} · ${cn(j)}</b><br>${t('Contribution','Đóng góp')}: <b>${nf(Math.round(data[q][j]))}</b> ${t('m VND','triệu đ')}`)};b.onpointerleave=hideTip})}
+
+/* ---- scorecard, tiers, tree ---- */
+function scoreR(){D.getElementById('score').innerHTML=score.map(s=>{const pct=s[2]/s[3]*100;return `<div class="tile"><small>${t(s[0],s[1])}</small><b>${nf(s[2])}${s[4]}</b><small>${Math.round(pct)}% ${t('of target','KPI')} ${nf(s[3])}${s[4]}</small><div class="trk" style="height:6px;margin-top:6px"><i class="grow" style="--w:${Math.min(pct,100)}%;background:${pct>=100?'var(--green)':'var(--coral)'}"></i></div></div>`}).join('');
+ D.getElementById('ptab').innerHTML=`<thead><tr><th>${t('Source','Nguồn')}</th><th>${t('New','Mở mới')}</th><th>${t('Funded','Nạp tiền')}</th><th>${t('% funded','% nạp')}</th></tr></thead><tbody>`+pt.map(r=>{const v=r[2]/r[1]*100;return `<tr><td>${r[0]}</td><td>${nf(r[1])}</td><td>${r[2]}</td><td><span style="background:${v<25?'light-dark(#FDE5E8,#4a1d27)':'light-dark(#DDF5E9,#16402c)'};color:${v<25?'var(--coral)':'var(--green)'};font-weight:700;padding:2px 8px;border-radius:999px">${nf(v,1)}%</span></td></tr>`}).join('')+`</tbody>`}
+function tiersR(){D.getElementById('tiertab').innerHTML=`<thead><tr><th>${t('Assets moved (VND)','Tài sản chuyển (đ)')}</th><th>${t('Reward','Thưởng')}</th><th>${t('Payback','Hòa vốn')}</th><th>${t('× transfer cost','× phí chuyển')}</th></tr></thead><tbody>`+tiers.map(r=>`<tr><td>${r[0]}</td><td>${typeof r[1]==='number'?r[1]+'k':r[1]}</td><td>${nf(r[2],1)} ${t('mo','th')}</td><td>${nf(r[3],1)}×</td></tr>`).join('')+`</tbody>`;
+ D.getElementById('tiers').innerHTML=tiers.map(r=>`<div class="row" style="grid-template-columns:5.6em minmax(0,1fr) 4.2em"><span>${r[0]}</span><div class="trk"><i class="grow" style="--w:${r[2]/14*100}%;background:var(--blue)"></i><i class="tick" style="left:${12/14*100}%;background:var(--coral)"></i></div><b style="text-align:end">${nf(r[2],1)} ${t('mo','th')}</b></div>`).join('')}
+let kk='KB2';function treeR(){D.getElementById('kbseg').innerHTML=Object.keys(kb).map(k=>`<button data-k="${k}" aria-pressed="${k===kk}">${t('Scenario ','Kịch bản ')+k.slice(2)}</button>`).join('');
+ const v=kb[kk];D.getElementById('tree').innerHTML=`<div><span>${t('Profit before tax target','Mục tiêu lợi nhuận trước thuế')}</span><b>${v[0]} bn</b></div><div class="l2"><span>${t('Net income needed (÷ 50% margin)','Thu nhập thuần cần có (÷ 50%)')}</span><b>${v[1]} bn</b></div><div class="l3"><span>${t('Revenue: interest + fees','Doanh thu: lãi vay + phí GD')}</span><b>${v[2][0]} + ${v[2][1]} bn</b></div><div class="l4"><span>${t('Avg loan balance · trading value','Dư nợ BQ · giá trị GD')}</span><b>${nf(v[3][0])} · ${nf(v[3][1])} bn</b></div><div class="l4"><span>${t('Customers trading: repeat + returning + new','Khách giao dịch: cũ + quay lại + mới')}</span><b>${k1(v[4][0])}k + ${k1(v[4][1])}k + ${k1(v[4][2])}k</b></div><div class="l4"><span>${t('New accounts to open','Tài khoản cần mở mới')}</span><b>${v[5]}k</b></div>`}
+
+/* ---- count-up & reveal ---- */
+function fmtCount(el,v){el.textContent=(el.dataset.pre||'')+nf(v,+(el.dataset.dec||0))+(el.dataset.suf||'')}
+function countAll(root,animate){root.querySelectorAll('[data-count]').forEach(el=>{const to=+el.dataset.count;if(!animate||RM){fmtCount(el,to);return}const t0=performance.now();const step=n=>{const k=Math.min(1,(n-t0)/1100);fmtCount(el,to*(1-Math.pow(1-k,3)));if(k<1)requestAnimationFrame(step)};requestAnimationFrame(step)})}
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting&&!e.target.classList.contains('in')){e.target.classList.add('in');countAll(e.target,true);io.unobserve(e.target)}}),{threshold:.12});
+
+function all(){heroBars();stepsR();ekycSmall();personaR();ltvR();pnlR();scoreR();tiersR();treeR();deco();D.querySelectorAll('.in').forEach(s=>countAll(s,false))}
+D.getElementById('ptabs').addEventListener('click',e=>{const b=e.target.closest('button');if(b){pc=+b.dataset.i;personaR()}});
+D.getElementById('pnlseg').addEventListener('click',e=>{const b=e.target.closest('button');if(b){pk=b.dataset.k;pnlR()}});
+D.getElementById('kbseg').addEventListener('click',e=>{const b=e.target.closest('button');if(b){kk=b.dataset.k;treeR()}});
+function setLang(l){D.documentElement.lang=l;D.getElementById('b-en').setAttribute('aria-pressed',l==='en');D.getElementById('b-vi').setAttribute('aria-pressed',l==='vi');try{localStorage.setItem('lang',l)}catch(e){}all()}
+D.getElementById('b-en').addEventListener('click',()=>setLang('en'));D.getElementById('b-vi').addEventListener('click',()=>setLang('vi'));
+let saved='en';try{saved=localStorage.getItem('lang')||'en'}catch(e){}
+setLang(saved);
+D.querySelectorAll('.hero,.slide,.card').forEach(s=>io.observe(s));
+let rw=0;const ro=new ResizeObserver(()=>{const w=D.body.clientWidth;if(w===rw)return;rw=w;personaR();ltvR();pnlR();deco()});ro.observe(D.body);
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change',all);
+new MutationObserver(all).observe(D.documentElement,{attributes:true,attributeFilter:['data-theme']});
+}
+</script>
+
+
+<style>
+#ed{position:fixed;z-index:60;left:50%;bottom:16px;transform:translateX(-50%);background:#0E1E4A;color:#fff;border-radius:14px;padding:10px 12px;display:none;gap:8px;align-items:center;flex-wrap:wrap;box-shadow:0 16px 40px -10px rgba(0,0,0,.45);max-width:calc(100vw - 24px);font-size:13px}
+#ed.show{display:flex}
+#ed button{border:0;border-radius:999px;padding:8px 14px;min-height:40px;font-weight:700;font-size:13px;background:rgba(255,255,255,.12);color:#fff}
+#ed button.on{background:#EE4656}#ed #edcopy{background:#fff;color:#2F3BEB}
+#ed .msg{color:#C9CEFF;max-width:22em;line-height:1.35}
+body.editing [data-eid]{outline:1.5px dashed rgba(124,134,247,.7);outline-offset:3px;border-radius:3px;cursor:text}
+body.editing [data-eid]:focus{outline:2px solid #F29A2E;background:rgba(242,154,46,.08)}
+body.editing [data-eid].changed{outline-color:#13945A}
+#edout{position:fixed;z-index:61;inset:auto 12px 80px 12px;max-width:640px;margin:0 auto;display:none;background:#fff;color:#18213F;border-radius:12px;padding:14px;box-shadow:0 16px 40px -10px rgba(0,0,0,.45)}
+#edout textarea{width:100%;height:220px;font:13px/1.45 ui-monospace,monospace;border:1px solid #DDE1F5;border-radius:8px;padding:8px}
+#edout button{margin-top:8px;border:0;border-radius:999px;padding:8px 16px;min-height:40px;background:#2F3BEB;color:#fff;font-weight:700}
+</style>
+<div id="ed" role="toolbar" aria-label="Edit mode">
+<button id="edtoggle" aria-pressed="false">✎ Sửa chữ: TẮT</button>
+<span class="msg" id="edmsg">Bản sửa chỉ lưu trên trình duyệt này. Người khác chưa thấy cho tới khi gửi cho Claude cập nhật.</span>
+<button id="edcopy">Copy thay đổi (0)</button>
+<button id="edreset">Hoàn tác tất cả</button>
+</div>
+<div id="edout" role="dialog" aria-label="Changes"><p style="margin:0 0 6px;font-size:13px">Không copy tự động được. Chọn hết đoạn dưới (Ctrl/Cmd + A) rồi copy và dán cho Claude:</p><textarea id="edtext" readonly></textarea><button id="edclose">Đóng</button></div>
+<script>
+{
+const D=document,KEY='portfolio-edits-v3';
+if(location.hash==='#edit'){
+ const sel='h1 .en,h1 .vi,h2 .en,h2 .vi,h3 .en,h3 .vi,h4 .en,h4 .vi,.lead .en,.lead .vi,.hnote .en,.hnote .vi,.eyebrow .en,.eyebrow .vi,.stats span,.sh p .en,.sh p .vi,.banner .en,.banner .vi,.story dt .en,.story dt .vi,.story dd .en,.story dd .vi,.chip .en,.chip .vi,.sbar .tag .en,.sbar .tag .vi,.cb>p .en,.cb>p .vi,.cap .en,.cap .vi,.tools span,.about li .en,.about li .vi,.about p .en,.about p .vi,.kc small .en,.kc small .vi,.hcard h3 .en,.hcard h3 .vi,.hcard small .en,.hcard small .vi,.legend span>.en,.legend span>.vi';
+ const els=[...D.querySelectorAll(sel)].filter(e=>!e.closest('#ed,#edout'));
+ const orig={};els.forEach((e,i)=>{e.dataset.eid=i;orig[i]=e.innerHTML});
+ let saved={};try{saved=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){}
+ const label=e=>{const s=e.closest('section,article,header');const h=s&&s.querySelector('h3,h2,h1');const lang=e.classList.contains('vi')?'VI':e.classList.contains('en')?'EN':'';const he=h&&(h.querySelector('.en')||h);const ht=he?(he.dataset.eid?txt(orig[he.dataset.eid]):he.textContent.trim()):'';return ht.slice(0,60)+(lang?' ['+lang+']':'')};
+ const txt=h=>{const d=D.createElement('div');d.innerHTML=h;return d.textContent.replace(/\s+/g,' ').trim()};
+ const count=()=>{const n=Object.keys(saved).length;D.getElementById('edcopy').textContent='Copy thay đổi ('+n+')';els.forEach(e=>e.classList.toggle('changed',e.dataset.eid in saved))};
+ const store=()=>{try{localStorage.setItem(KEY,JSON.stringify(saved))}catch(e){}count()};
+ Object.entries(saved).forEach(([i,h])=>{const e=els[i];if(e&&txt(orig[i])===txt(h.o))e.innerHTML=h.n;else delete saved[i]});
+ D.getElementById('ed').classList.add('show');count();
+ let on=false;const tg=D.getElementById('edtoggle');
+ tg.onclick=()=>{on=!on;D.body.classList.toggle('editing',on);tg.classList.toggle('on',on);tg.setAttribute('aria-pressed',on);tg.textContent='✎ Sửa chữ: '+(on?'BẬT':'TẮT');els.forEach(e=>{if(on)e.setAttribute('contenteditable','true');else e.removeAttribute('contenteditable')})};
+ els.forEach(e=>{e.addEventListener('click',ev=>{if(on&&e.closest('a,button'))ev.preventDefault()});e.addEventListener('input',()=>{const i=e.dataset.eid;if(txt(e.innerHTML)===txt(orig[i]))delete saved[i];else saved[i]={o:orig[i],n:e.innerHTML};store()})});
+ const out=()=>Object.entries(saved).map(([i,h],k)=>`${k+1}. ${label(els[i])}\n   CŨ: ${txt(h.o)}\n   MỚI: ${txt(h.n)}`).join('\n\n');
+ D.getElementById('edcopy').onclick=async()=>{const t=Object.keys(saved).length?'Cập nhật portfolio theo các thay đổi sau:\n\n'+out():'Chưa có thay đổi nào.';try{await navigator.clipboard.writeText(t);const b=D.getElementById('edcopy');b.textContent='Đã copy ✓';setTimeout(count,1500)}catch(e){D.getElementById('edtext').value=t;D.getElementById('edout').style.display='block';D.getElementById('edtext').select()}};
+ D.getElementById('edclose').onclick=()=>D.getElementById('edout').style.display='none';
+ D.getElementById('edreset').onclick=()=>{Object.keys(saved).forEach(i=>els[i].innerHTML=orig[i]);saved={};store()};
+}
+}
+</script>
+</body>
+</html>
