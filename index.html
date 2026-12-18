@@ -392,7 +392,7 @@ function lines(svg,labels,series,opt){
  const every=Math.ceil(labels.length/(w<480?6:12));
  labels.forEach((l,i)=>{if(i%every===0||i===labels.length-1)g+=`<text x="${x(i)}" y="${h-8}" font-size="11" text-anchor="middle" fill="${css('--mute')}">${l}</text>`});
  series.forEach((s,k)=>{if(!s.show)return;g+=`<polyline class="ln" fill="none" stroke="${css(s.c)}" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" points="${s.v.map((v,i)=>x(i)+','+y(v)).join(' ')}"/>`;
-  if(s.mark>=0)g+=`<circle cx="${x(s.mark)}" cy="${y(0)}" r="6" fill="${css(s.c)}" stroke="${css('--card')}" stroke-width="2"/><text x="${x(s.mark)}" y="${y(0)+(k===2?-12:20)}" font-size="11.5" font-weight="700" text-anchor="middle" fill="${css(s.c)}">${s.markLabel}</text>`});
+  if(s.mark>0){const v0=s.v[s.mark-1],v1=s.v[s.mark],xf=x(s.mark-1)+(x(s.mark)-x(s.mark-1))*(0-v0)/(v1-v0);g+=`<circle cx="${xf}" cy="${y(0)}" r="6" fill="${css(s.c)}" stroke="${css('--card')}" stroke-width="2"/><text x="${xf}" y="${y(0)+(k===2?-12:20)}" font-size="11.5" font-weight="700" text-anchor="middle" fill="${css(s.c)}">${s.markLabel}</text>`}});
  g+=`<line class="cur" y1="${p.t}" y2="${h-p.b}" stroke="${css('--navy')}" opacity="0"/>`;svg.innerHTML=g;animLines(svg);
  const cur=svg.querySelector('.cur');
  svg.onpointermove=e=>{const r=svg.getBoundingClientRect(),i=Math.max(0,Math.min(labels.length-1,Math.round((e.clientX-r.left-p.l)/(w-p.l-p.r)*(labels.length-1))));cur.setAttribute('x1',x(i));cur.setAttribute('x2',x(i));cur.setAttribute('opacity',.35);
